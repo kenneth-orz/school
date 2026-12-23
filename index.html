@@ -1207,7 +1207,7 @@ rr(x+6,y+2,TS-10,TS-4,5,'#9a8a78');rr(x+10,y+6,TS-18,TS-12,3,'#6b4f36');const h=
   labshelf(o,x,y,f){shade(x+4,y+124,56);rr(x+4,y-12,56,136,5,'#e9eef0');for(let i=0;i<4;i++)rr(x+8,y+16+i*28,48,4,1,'#b7c3c8');
     const items=['#9fd0f0','#c8955b','#8a949c','#b7824e','#6cb36a'];items.forEach((c,i)=>{const yy=y+i*24-2;rr(x+16+(i%2)*14,yy,18,16,4,c);if(f.shelfSP)rr(x+16+(i%2)*14,yy+10,18,5,1,'#fff')})},
   skeleton(o,x,y){shade(x+16,y+62,32);line(x+32,y+56,x+32,y+62,'#8a7a68',3);rr(x+22,y+60,20,4,2,'#8a7a68');const nod=Math.sin(fr/90)>.97?3:0;
-    ell(x+32+nod,y-6,11,12,'#f4efe2');ell(x+28+nod,y-7,3,4,'#2b2320');ell(x+36+nod,y-7,3,4,'#2b2320');line(x+32,y+6,x+32,y+40,'#f4efe2',4);for(let i=0;i<4;i++){X.beginPath();X.ellipse(x+32,y+12+i*6,12-i,3,0,0,Math.PI);X.strokeStyle='#f4efe2';X.lineWidth=2.5;X.stroke()}
+    ell(x+32+nod,y-1,7.5,8,'#f4efe2');rr(x+28.5+nod,y+4,7,3.5,1.5,'#f4efe2');ell(x+29.3+nod,y-2,2,2.6,'#2b2320');ell(x+34.7+nod,y-2,2,2.6,'#2b2320');line(x+32,y+6,x+32,y+40,'#f4efe2',4);for(let i=0;i<4;i++){X.beginPath();X.ellipse(x+32,y+12+i*6,12-i,3,0,0,Math.PI);X.strokeStyle='#f4efe2';X.lineWidth=2.5;X.stroke()}
     line(x+20,y+12,x+14,y+34,'#f4efe2',3);line(x+44,y+12,x+50,y+34,'#f4efe2',3);ell(x+32,y+42,10,5,'#f4efe2');line(x+26,y+44,x+24,y+58,'#f4efe2',3);line(x+38,y+44,x+40,y+58,'#f4efe2',3)},
   tank(o,x,y){const w=(o.w||1)*TS;shade(x+6,y+60,w-12);rr(x+6,y+46,w-12,14,3,'#5a3b2a');rr(x+8,y+6,w-16,42,4,'rgba(120,190,230,.55)');X.strokeStyle='#cfe8f6';X.lineWidth=3;X.strokeRect(x+8,y+6,w-16,42);
     for(let i=0;i<2;i++){const fx2=x+20+((fr*(.6+i*.3)+i*40)%(w-44)),fy=y+20+i*12+Math.sin(fr/20+i)*3;ell(fx2,fy,7,4,'#f2843a');X.beginPath();X.moveTo(fx2-6,fy);X.lineTo(fx2-12,fy-4);X.lineTo(fx2-12,fy+4);X.fillStyle='#f2843a';X.fill()}
@@ -1411,6 +1411,7 @@ const SHOP={
     {id:'sun',name:'太陽黃 T 恤',price:30,c:'#ffd34d',s:'#e0a43a'},
     {id:'princess',name:'公主裝',price:40,c:'#f7a8c8',s:'#fff0f6',dress:true},
     {id:'monster',name:'毛毛怪裝',price:60,c:'#f28c5a',s:'#fff0d8',fur:true,note:'橘色毛毛怪：圓肚子上有紫色小點點，後面還有一條毛毛尾巴！和「毛毛怪帽」是一套。'},
+    {id:'clownsuit',name:'小丑兔-衣服',price:0,cost:500,c:'#f7f5f2',s:'#f7f5f2',cbun:true,note:'白色長袖、黑色四尖領掛小金球，後面有黑色小尾巴。和「小丑兔-帽」一起穿，小黑兔幫手就會出現：幫你找寶藏、撿東西，還會踢走 3 格內的敵人（5 秒一次）！'},
     {id:'dino',name:'恐龍裝',price:80,c:'#6cb36a',s:'#3d8040',spikes:true,note:'恐龍皮好厚！多一顆心（變成 4 顆心）。'}]},
   hat:{name:'帽子',list:[
     {id:'nohat',name:'不戴帽子',price:0},
@@ -1419,6 +1420,7 @@ const SHOP={
     {id:'tiara',name:'公主頭冠',price:40,c:'#e9eef5',type:'tiara',note:'霧球看到你會害羞，不會追過來。'},
     {id:'beanie',name:'毛線帽',price:50,c:'#9a6bc4',type:'beanie',note:'暖暖的！被撞到以後，保護時間變更長。'},
     {id:'monhood',name:'毛毛怪帽',price:40,c:'#f28c5a',type:'monhood',note:'有兩支紫色小角的毛毛帽。和「毛毛怪裝」是一套。'},
+    {id:'clownhat',name:'小丑兔-帽',price:0,cost:500,c:'#26232b',type:'clownhat',note:'黑色小丑帽，兩個尖角掛著黑色小球，中間一顆小骷髏頭。和「小丑兔-衣服」一起穿，小黑兔幫手就會出現！'},
     {id:'crown',name:'金色皇冠',price:120,c:'#f2c14e',type:'crown',note:'解謎拿到的 R幣，多 20%！'},
     {id:'drhat',name:'英文小博士帽',price:0,c:'#2b2320',type:'grad',hidden:true},
     {id:'bearhat',name:'小熊帽',price:0,c:'#a0703e',type:'bear',hidden:true}]},
@@ -1446,7 +1448,7 @@ const SHOP={
 };
 const PRICE_X=3;   // 物價倍率（防通膨）：實際價格＝price × PRICE_X
 const SHOP_FLAG='saferoom';   // 蓋好安全屋（設定這個旗標）後才開放服飾店
-const cost=it=>it.price*PRICE_X;
+const cost=it=>it.cost!=null?it.cost:it.price*PRICE_X;
 const CATS=Object.keys(SHOP),DEF_WEAR={shirt:'uniform',hat:'nohat',bag:'redbag',hair:'short',hcolor:'black'},DEF_OWNED=['uniform','nohat','redbag','short','black'];
 const VIS=cat=>SHOP[cat].list.filter(w=>!w.hidden||(g&&g.owned.includes(w.id)));
 const findWear=(cat,id)=>SHOP[cat].list.find(x=>x.id===id)||SHOP[cat].list[0];
@@ -1454,6 +1456,11 @@ function drawHat(cx,fy,dir,H){if(!H.type)return;const s=dir==='left'?-1:1;
   if(H.type==='goggles'){const gl=.55+.25*Math.sin(fr/14);rr(cx-19,fy-46,38,5,2,'#3a4a5a');
     const lens=(x)=>{ell(x,fy-42,6.5,6.5,'#3a4a5a');X.globalAlpha=gl;ell(x,fy-42,5,5,H.c);X.globalAlpha=1;ell(x-1.5,fy-44,1.6,1.6,'#fff')};
     if(dir==='down'){lens(cx-7);lens(cx+7);rr(cx-2,fy-43,4,2,1,'#3a4a5a')}else if(dir!=='up')lens(cx+s*9);return}
+  if(H.type==='clownhat'){const P='#26232b',L='#4a4552',sw=Math.sin(fr/14)*2;
+    const kite=(sd,c,wob)=>{X.save();X.translate(cx+sd*12,fy-59);X.rotate(sd*.4+wob*.02);X.fillStyle=c;X.beginPath();X.moveTo(0,-24);X.lineTo(8.5,-6);X.lineTo(0,2);X.lineTo(-8.5,-6);X.closePath();X.fill();
+      X.strokeStyle='rgba(255,255,255,.18)';X.lineWidth=1.5;X.stroke();ell(0,-27,4.2,4.2,'#1c1a20');ell(-1.2,-28.4,1.3,1.3,'#5a5560');X.restore()};
+    kite(-1,P,sw);kite(1,L,-sw);X.beginPath();X.ellipse(cx,fy-56,19,9,0,Math.PI,0);X.fillStyle=P;X.fill();rr(cx-20,fy-58,40,8,4,'#1c1a20');
+    if(dir!=='up'){const k=dir==='down'?0:(dir==='left'?-3:3);X.save();X.translate(cx+k,fy-54);X.scale(.68,.68);ell(0,-1.5,5.6,5,'#ff9fc0');rr(-3.4,1.5,6.8,3.6,1.5,'#ff9fc0');ell(-2.1,-1.6,1.6,1.8,'#1c1a20');ell(2.1,-1.6,1.6,1.8,'#1c1a20');X.fillStyle='#1c1a20';X.beginPath();X.moveTo(0,0);X.lineTo(-.9,1.4);X.lineTo(.9,1.4);X.fill();for(const t of [-1.6,0,1.6])line(t,2.4,t,4.4,'#1c1a20',.7);X.restore()}return}
   if(H.type==='monhood'){X.beginPath();X.ellipse(cx,fy-56,22,17,0,Math.PI,0);X.fillStyle=H.c;X.fill();
     for(let i=-3;i<=3;i++)ell(cx+i*6.5,fy-56,4.5,4,H.c);
     for(const sd of [-1,1]){X.fillStyle='#9a6bc4';X.beginPath();X.moveTo(cx+sd*8,fy-70);X.quadraticCurveTo(cx+sd*13,fy-84,cx+sd*17,fy-80);X.quadraticCurveTo(cx+sd*16,fy-72,cx+sd*15,fy-68);X.fill()}
@@ -1465,13 +1472,20 @@ function drawHat(cx,fy,dir,H){if(!H.type)return;const s=dir==='left'?-1:1;
   else if(H.type==='bear'){ell(cx-15,fy-72,8,8,'#a0703e');ell(cx+15,fy-72,8,8,'#a0703e');ell(cx-15,fy-72,4,4,'#e8a88a');ell(cx+15,fy-72,4,4,'#e8a88a');X.beginPath();X.ellipse(cx,fy-58,23,17,0,Math.PI,0);X.fillStyle='#a0703e';X.fill();rr(cx-23,fy-60,46,6,3,'#8a5a2e')}
   else if(H.type==='grad'){X.fillStyle='#2b2320';X.beginPath();X.moveTo(cx,fy-72);X.lineTo(cx+22,fy-64);X.lineTo(cx,fy-56);X.lineTo(cx-22,fy-64);X.closePath();X.fill();rr(cx-12,fy-62,24,8,2,'#2b2320');line(cx,fy-64,cx+s*16,fy-60,'#ffcf4a',2);line(cx+s*16,fy-60,cx+s*16,fy-48,'#ffcf4a',2);ell(cx+s*16,fy-47,3,3,'#ffcf4a')}
   else if(H.type==='crown'){X.fillStyle=H.c;X.beginPath();X.moveTo(cx-13,fy-52);X.lineTo(cx-14,fy-68);X.lineTo(cx-7,fy-60);X.lineTo(cx,fy-71);X.lineTo(cx+7,fy-60);X.lineTo(cx+14,fy-68);X.lineTo(cx+13,fy-52);X.fill();ell(cx,fy-58,2.5,2.5,'#e0634f')}}
-function drawPlayer(cx,fy,dir,ph,wear){wear=wear||(g&&g.wear)||DEF_WEAR;
+function drawPlayer(cx,fy,dir,ph,wear){wear=wear||(g&&g.wear)||DEF_WEAR;const cb=wear.shirt==='clownsuit';
+  if(cb&&dir!=='up'&&dir!=='down'){const td=dir==='left'?1:-1;ell(cx+td*15,fy-15,7,7,'#1c1a20')}
+  drawPlayerBase(cx,fy,dir,ph,wear);if(!cb)return;
+  {const sw=Math.sin(ph)*4;for(const [x0,dy] of [[cx-18,sw*.5],[cx+12,-sw*.5]]){rr(x0,fy-31+dy,6,13,3,'#f7f5f2');rr(x0,fy-20+dy,6,2.5,1,'#1c1a20');ell(x0+3,fy-16+dy,3,2.6,'#f6d2b0')}}
+  for(const [ox,tx,ty] of [[-9,-16,-23],[-3,-6,-20],[3,6,-20],[9,16,-23]]){X.fillStyle='#1c1a20';X.beginPath();X.moveTo(cx+ox-5,fy-33);X.lineTo(cx+ox+5,fy-33);X.lineTo(cx+tx,fy+ty);X.closePath();X.fill();ell(cx+tx,fy+ty+1,2.2,2.2,'#f2c14e');ell(cx+tx-.6,fy+ty+.4,.7,.7,'#fff6c8')}
+  rr(cx-13,fy-34,26,3.5,1.7,'#1c1a20');
+  if(dir==='up'){ell(cx,fy-16,8,8,'#1c1a20');ell(cx-2,fy-18,3,3,'#3a3640')}}
+function drawPlayerBase(cx,fy,dir,ph,wear){
   const S=findWear('shirt',wear.shirt),H=findWear('hat',wear.hat),B=findWear('bag',wear.bag);
   const sw=Math.sin(ph)*4;shade(cx-16,fy,32,10);
   if(B.wings){const fl=Math.sin(fr/6)*.18,cols=['#e0634f','#f2a23a','#f2c94c','#6cb36a','#4d8fd6'];
     for(const sd of [-1,1]){X.save();X.translate(cx+sd*8,fy-28);X.rotate(sd*(.25+fl));X.scale(sd,1);
       cols.forEach((c,i)=>{X.fillStyle=c;X.beginPath();X.ellipse(16-i*1.5,-6+i*5,20-i*2.2,6,-.35+i*.12,0,Math.PI*2);X.fill()});X.restore()}}
-  rr(cx-9,fy-14+(sw>0?-2:0),7,14,3,'#3b4a6b');rr(cx+2,fy-14+(sw<0?-2:0),7,14,3,'#3b4a6b');
+  {const lc=wear.shirt==='clownsuit'?'#efebe6':'#3b4a6b';rr(cx-9,fy-14+(sw>0?-2:0),7,14,3,lc);rr(cx+2,fy-14+(sw<0?-2:0),7,14,3,lc);if(wear.shirt==='clownsuit'){rr(cx-9,fy-3+(sw>0?-2:0),7,3,1.5,'#1c1a20');rr(cx+2,fy-3+(sw<0?-2:0),7,3,1.5,'#1c1a20')}}
   if(S.fur&&dir!=='down'){const td=dir==='left'?1:dir==='right'?-1:0;ell(cx+td*16,fy-14,7,6,S.c);ell(cx+td*20,fy-17,5,5,S.c)}
   rr(cx-14,fy-34,28,24,10,S.c);
   if(S.fur){for(let i=0;i<5;i++){ell(cx-14+i*7,fy-11,4,3.5,S.c)}ell(cx-15,fy-26,3.5,4,S.c);ell(cx+15,fy-26,3.5,4,S.c);
@@ -2208,7 +2222,7 @@ function update(){fr++;
     if(k>0&&k<1&&fx.type==='runner'){const y=fx.from+(fx.to-fx.from)*k;g.dir=y>g.y+.5?'down':'up'}
     if(fx.t>d+fx.dur+25){const cb=fx.cb;fx=null;st='play';cb&&cb()}return}
   if(st==='play'&&g&&room().eerie&&!g.f.wcDone){if(fr%173===0)sfx('drip');if(fr%540===300&&!g.f.stall6){sfx('knock');shakeT=fr}if(hash(Math.floor(fr/6))>.9&&fr%6===0)sfx('buzz')}
-  if(st==='play'){combat();humTick();bossTick();notesTick();wispTick();secretTick()}
+  if(st==='play'){combat();humTick();bossTick();notesTick();wispTick();secretTick();bunnyTick()}
   if(st!=='play')return;
   let vx=0,vy=0,mag=0;
   if(joy.m>0){vx=joy.x;vy=joy.y;mag=joy.m}
@@ -2227,6 +2241,38 @@ const maxHP=()=>3+(wearing('dino')?1:0);const hpOf=()=>Math.min(maxHP(),g.hp==nu
 function heal(){g.hp=maxHP();renderHud();save()}
 function hurt(){if(!g.f.saferoom)return false;if(wearing('beanie'))hurtT=fr+80;g.hp=Math.max(0,hpOf()-1);renderHud();if(g.hp<=0){faint();return 'faint'}return true}
 function faint(){shots=[];notes=[];wisps=[];if(g.boss){g.boss.asleep=true;g.boss.stun=0;g.boss.x=8;g.boss.y=5}g.hp=maxHP();sfx('bad');exec({say:['眼前一黑……你暈倒了。'],goto:['museum',7,20,'down']});setTimeout(()=>{renderHud();toast(SVG.heart,'在安全屋的沙發上醒來了，心補滿了！')},1800)}
+/* ---------- 小黑兔幫手（小丑兔-帽＋小丑兔-衣服一起穿）---------- */
+const hasBunny=()=>g&&g.wear&&g.wear.hat==='clownhat'&&g.wear.shirt==='clownsuit';
+let cbun=null;
+function treasureNear(){let best=null,bd=7;for(const o of room().objects){const open=o.flag?!g.f[o.flag]:false;const sp=o.sparkle&&(Array.isArray(o.sparkle)?o.sparkle.some(cond):cond(o.sparkle));
+  if(!(o.art==='codebox'&&open)&&!sp)continue;const d=Math.hypot(o.x+.5-g.px,o.y+.5-g.py);if(d<bd){bd=d;best=o}}return best}
+function enemiesNear(){const out=[];if(g.room==='hall1')wisps.forEach(w=>out.push({k:'wisp',o:w,x:w.x,y:w.y}));
+  if(g.room==='music1'){notes.forEach(n=>out.push({k:'note',o:n,x:n.x,y:n.y}));if(g.boss&&!g.boss.asleep&&!bossFleeT)out.push({k:'boss',o:g.boss,x:g.boss.x,y:g.boss.y})}
+  if(g.mon&&g.room==='hall'&&!monFleeT)out.push({k:'mon',o:g.mon,x:g.mon.x,y:g.mon.y});
+  return out.filter(e=>Math.hypot(e.x-g.px,e.y-g.py)<3.2).sort((a,b)=>Math.hypot(a.x-g.px,a.y-g.py)-Math.hypot(b.x-g.px,b.y-g.py))}
+function bunnyKick(e){sfx('hit');const k=e.k,o=e.o;
+  if(k==='wisp'){o.dead=1;wisps=wisps.filter(w=>!w.dead);if(Math.random()<.5){g.drops=g.drops||[];g.drops.push({room:g.room,x:o.x,y:o.y})}else addCoins(5);toast(SVG.star,'小黑兔一腳把霧球踢散了！')}
+  else if(k==='note'){notes=notes.filter(n=>n!==o)}
+  else if(k==='boss'){o.hp--;o.hit=fr;o.stun=Math.max(o.stun,14);shakeT=fr;if(o.hp<=0){bossFleeT=1;sfx('growl')}save()}
+  else if(k==='mon'){o.hp--;o.hit=fr;o.stun=24;shakeT=fr;if(o.hp<=0){monFleeT=1;sfx('growl')}save()}}
+function bunnyTick(){if(!hasBunny()){cbun=null;return}
+  if(!cbun||cbun.room!==g.room)cbun={room:g.room,x:g.px+.9,y:g.py+.3,cd:0,mode:'follow',t:null,hop:0,seen:{}};const b=cbun;b.hop++;if(b.cd>0)b.cd--;
+  let tx=g.px+(g.fx>0?-.9:.9),ty=g.py+.3,sp=.06;
+  if(b.mode==='kick'&&b.t){tx=b.t.x;ty=b.t.y;sp=.28;if(Math.hypot(b.x-tx,b.y-ty)<.5){bunnyKick(b.t);b.mode='back';b.t=null;b.cd=300}}
+  else{if(b.cd<=0){const e=enemiesNear()[0];if(e){b.mode='kick';b.t=e;tx=e.x;ty=e.y;sp=.28}}
+    if(b.mode!=='kick'){const d=(g.drops||[]).find(d=>d.room===g.room&&Math.hypot(d.x-g.px,d.y-g.py)<4);
+      if(d){tx=d.x;ty=d.y;sp=.12;if(Math.hypot(b.x-d.x,b.y-d.y)<.4){d.x=g.px;d.y=g.py}}
+      else{const t=treasureNear();if(t){const dx=t.x+.5-g.px,dy=t.y+.5-g.py,dd=Math.hypot(dx,dy)||1;tx=g.px+dx/dd*1.3;ty=g.py+dy/dd*1.3;b.sniff=t;
+        if(!b.seen[t.id]){b.seen[t.id]=1;toast(SVG.star,'小黑兔豎起耳朵：這附近好像有寶藏！')}}else b.sniff=null}}}
+  if(b.mode==='back'&&Math.hypot(b.x-tx,b.y-ty)<.6)b.mode='follow';
+  b.x+=(tx-b.x)*Math.min(1,sp*3);b.y+=(ty-b.y)*Math.min(1,sp*3);if(b.mode==='kick'){const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy);if(d>.01){b.x+=dx/d*Math.min(d,sp);b.y+=dy/d*Math.min(d,sp)}}}
+function drawBunnyHelper(b){const hop=Math.abs(Math.sin(b.hop/(b.mode==='kick'?4:9)))*6,bx=b.x*TS,fy=b.y*TS+20,by=fy-2-hop,fl=b.x<g.px?-1:1,sn=!!b.sniff;
+  ell(bx,fy+2,10,3,'rgba(20,10,20,.18)');X.save();X.translate(bx,0);X.scale(fl,1);
+  ell(0,by-8,10,8,'#1c1a20');ell(7,by-15,7,6.5,'#1c1a20');
+  for(const [ex,r] of [[5,sn?-.05:-.2],[10,sn?.05:.25]]){X.save();X.translate(ex,by-20);X.rotate(r);X.fillStyle='#1c1a20';X.beginPath();X.ellipse(0,-7-(sn?2:0),2.6,7.5+(sn?2:0),0,0,Math.PI*2);X.fill();X.restore()}
+  ell(9,by-16,1.4,1.6,'#fff');ell(12.5,by-13,1.3,1,'#ff8fab');ell(-9,by-9,3,3,'#fff');X.restore();
+  if(b.cd>0){X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=2.5;X.beginPath();X.arc(bx,by-44,5,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-b.cd/300));X.stroke()}
+  if(sn&&fr%60<35)text('!',bx+fl*4,by-46,14,'#ffcf4a',900)}
 /* ---------- 隱藏獎勵：戴霧光眼鏡才看得到的東西，走近時提醒一次 ---------- */
 function secretTick(){if(fr%15||!wearing('fogglass'))return;for(const o of room().objects){if(o.need!=='fogglass'||o.art==='floorwords'||g.f['seen_'+o.id]||(o.flag&&g.f[o.flag]))continue;
   if(Math.hypot(o.x+.5-g.px,o.y+.5-g.py)<4.5){g.f['seen_'+o.id]=1;sfx('item');toast(SVG.star,'霧光眼鏡發現了藏在霧裡的東西！');save()}}}
@@ -2344,6 +2390,7 @@ function draw(){
     if(has('drone')){const t=fr/20;g.dr=g.dr||{x:g.px,y:g.py};const tx=g.px+(g.fx<0?.9:-.9),ty=g.py-.7;g.dr.x+=(tx-g.dr.x)*.08;g.dr.y+=(ty-g.dr.y)*.08;
       const dx=g.dr.x*TS,dy=g.dr.y*TS-40+Math.sin(t)*5;list.push({z:1e6-3,d:()=>{ell(dx,g.dr.y*TS+30,12,4,'rgba(20,10,20,.15)');line(dx-16,dy,dx+16,dy,'#3a3a44',3);
         const sp=Math.sin(fr*.9)*7;ell(dx-16,dy-3,sp<0?-sp+2:sp+2,2,'#9ad0f0');ell(dx+16,dy-3,sp<0?-sp+2:sp+2,2,'#9ad0f0');rr(dx-9,dy,18,10,4,'#e0634f');ell(dx,dy+5,2.5,2.5,fr%40<20?'#fff':'#ffcf4a')}})}
+    if(cbun&&cbun.room===g.room&&hasBunny()){const b=cbun;list.push({z:b.y*TS+20,d:()=>drawBunnyHelper(b)})}
     wisps.forEach(w=>{if(w.room===g.room)list.push({z:w.y*TS+30,d:()=>drawWisp(w)})});
     if(g.boss&&g.room==='music1'){const b=g.boss;list.push({z:b.y*TS+50,d:()=>drawBoss(b)})}
     if(g.room==='music1')notes.forEach(n=>list.push({z:1e6-2,d:()=>drawNote(n)}));
